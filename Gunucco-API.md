@@ -17,7 +17,7 @@
 ### Call
 
 ~~~~
-GET /api/v1/book/get/user/{id}
+GET /api/v1/user/{id}/books
 ~~~~
 
 |Parameter|Description|
@@ -40,7 +40,7 @@ Array of Book.
 ### Call
 
 ~~~~
-GET /api/v1/book/get/{id}
+GET /api/v1/book/{id}
 ~~~~
 
 |Parameter|Description|
@@ -58,6 +58,52 @@ Book object.
 |Authentication|Optional.|
 |Server version|-|
 
+## Get book chapters
+
+### Call
+
+~~~~
+GET /api/v1/book/{id}/chapters
+~~~~
+
+|Parameter|Description|
+|---|---|
+|`id`|Book id|
+
+### Returns
+
+Array of Chapter contains not only children but grandson or younger chapters.
+
+### Note
+
+|Column|Description|
+|---|---|
+|Authentication|Optional.|
+|Server version|-|
+
+## Get book chapters (root only)
+
+### Call
+
+~~~~
+GET /api/v1/book/{id}/chapters/root
+~~~~
+
+|Parameter|Description|
+|---|---|
+|`id`|Book id|
+
+### Returns
+
+Array of Chapter contains root chapters only.
+
+### Note
+
+|Column|Description|
+|---|---|
+|Authentication|Optional.|
+|Server version|-|
+
 # Chapter
 
 ## Get a chapter
@@ -65,7 +111,7 @@ Book object.
 ### Call
 
 ~~~~
-GET /api/v1/chapter/get/{id}
+GET /api/v1/chapter/{id}
 ~~~~
 
 |Parameter|Description|
@@ -81,4 +127,50 @@ Chapter object.
 |Column|Description|
 |---|---|
 |Authentication|Optional. If authenticated and you have permissions, list contains user-only or private items.|
+|Server version|-|
+
+## Get children chapters
+
+### Call
+
+~~~~
+GET /api/v1/chapter/{id}/children
+~~~~
+
+|Parameter|Description|
+|---|---|
+|`id`|Parent Chapter id|
+
+### Returns
+
+Array of Chapter objects.
+
+### Note
+
+|Column|Description|
+|---|---|
+|Authentication|Optional. If authenticated and you have permissions, list contains user-only or private items.|
+|Server version|-|
+
+## Get contents on a chapter
+
+### Call
+
+~~~~
+GET /api/v1/chapter/{id}/contents
+~~~~
+
+|Parameter|Description|
+|---|---|
+|`id`|Chapter id|
+
+### Returns
+
+Array of ContentMediaPair objects.
+
+### Note
+
+|Column|Description|
+|---|---|
+|Authentication|Optional. If authenticated and you have permissions, you can get contents in private or user-only chapters.|
 |Server version|-|
