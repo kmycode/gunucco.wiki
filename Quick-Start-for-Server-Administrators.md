@@ -64,7 +64,7 @@ Gunucco launches with loading configs from `appsettings.json`.
 ## Build
 
 Build Gunucco with Visual Studio 2017 or later because it depends on C#7 syntax.  
-Right-click project on solution explorer, and select 'Publish'. Output to file or directory and upload it to your server.
+Right-click project on solution explorer, and select 'Publish'. Output to directory and upload them to your server.
 
 ## Launch
 
