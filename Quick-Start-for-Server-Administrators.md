@@ -1,20 +1,19 @@
 ## Setup server
 
 Gunucco is being developed as ASP.NET Core, and can be launched in Mac or Linux.  
-And, Gunucco uses EntityFramework. As far as it deals, you're easy to choose database server, MySQL or PostgreSQL...  
+And, Gunucco uses EntityFramework. As far as it deals, you're easy to choose database server, MySQL or PostgreSQL... (NOTE: databases except for MySQL are NOT tested and checked working)  
 The following is an example.
-* Amazon EC2 + CentOS7
-* Apache
+* Amazon EC2 + CentOS 7
+* Apache (use proxypass)
 * MySQL
 * dotnet
 * SSL **(Recommend)**
 
 ## Change some codes
 
-### When use other than MySQL
+### If use other than MySQL
 
-note: currently other than `MySQL` isn't tested enoughly.  
-`MainContext.cs` constractor:
+Install nuget package and edit `MainContext.cs` constractor:
 
 ~~~~
 public MainContext() : base(new DbContextOptionsBuilder().UseMySql(ConnectionString).Options)
@@ -62,3 +61,23 @@ Gunucco launches with loading configs from `appsettings.json`.
 |---|---|
 |`ServerPath`|Gunucco uri starts with `http://` or `https://` and don't end with `/`.|
 
+## Build
+
+Build Gunucco with Visual Studio 2017 or later because it depends on C#7 syntax.  
+Right-click project on solution explorer, and select 'Publish'. Output to file or directory and upload it to your server.
+
+## Launch
+
+~~~~
+cd [Your Gunucco directory]
+sudo mkdir logs
+sudo chmod +w logs
+sudo nohup /usr/local/bin/dotnet Gunucco.dll > /dev/null 2>&1 &
+~~~~
+
+### When kill the process
+
+~~~~
+sudo ps x
+kill -KILL [dotnet process id]
+~~~~
