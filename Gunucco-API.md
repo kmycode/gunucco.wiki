@@ -1,12 +1,12 @@
 ## API List
 
-* [Application](#Application)
-* [User](#User)
-* [Book](#Book)
-* [Chapter](#Chapter)
-* [Content](#Content)
-* [Content Media](#Media)
-* [BookPermission](#BookPermission)
+* [Application](#application)
+* [User](#user)
+* [Book](#book)
+* [Chapter](#chapter)
+* [Content](#content)
+* [Content Media](#media)
+* [BookPermission](#bookpermission)
 
 # Authentication
 
@@ -27,6 +27,29 @@ GET /api/v1/book/get/user/{id}
 ### Returns
 
 Array of Book.
+
+### Note
+
+|Column|Description|
+|---|---|
+|Authentication|Optional.|
+|Server version|-|
+
+## Get a Book
+
+### Call
+
+~~~~
+GET /api/v1/book/get/{id}
+~~~~
+
+|Parameter|Description|
+|---|---|
+|`id`|Book id|
+
+### Returns
+
+Book object.
 
 ### Note
 
