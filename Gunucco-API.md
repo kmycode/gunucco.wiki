@@ -12,7 +12,7 @@
 
 # Book
 
-## Get user books
+## Getting user books
 
 ### Call
 
@@ -35,7 +35,7 @@ Array of Book.
 |Authentication|Optional.|
 |Server version|-|
 
-## Get a Book
+## Getting a Book
 
 ### Call
 
@@ -58,7 +58,7 @@ Book object.
 |Authentication|Optional.|
 |Server version|-|
 
-## Get book chapters
+## Getting book chapters
 
 ### Call
 
@@ -81,7 +81,7 @@ Array of Chapter contains not only children but grandson or younger chapters.
 |Authentication|Optional.|
 |Server version|-|
 
-## Get book chapters (root only)
+## Getting book chapters (root only)
 
 ### Call
 
@@ -106,7 +106,7 @@ Array of Chapter contains root chapters only.
 
 # Chapter
 
-## Get a chapter
+## Getting a chapter
 
 ### Call
 
@@ -129,7 +129,7 @@ Chapter object.
 |Authentication|Optional. If authenticated and you have permissions, list contains user-only or private items.|
 |Server version|-|
 
-## Get children chapters
+## Getting children chapters
 
 ### Call
 
@@ -152,7 +152,7 @@ Array of Chapter objects.
 |Authentication|Optional. If authenticated and you have permissions, list contains user-only or private items.|
 |Server version|-|
 
-## Get contents on a chapter
+## Getting contents on a chapter
 
 ### Call
 
