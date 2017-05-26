@@ -26,14 +26,15 @@ GET /api/v1/user/{id}/books
 
 ### Returns
 
-Array of Book.
+Array of [[Book|Gunucco Objects#book]] objects.
 
 ### Note
 
 |Column|Description|
 |---|---|
 |Authentication|Optional.|
-|Server version|-|
+|Scope|read|
+|Server version|since 0.1.0|
 
 ## Getting a Book
 
@@ -49,14 +50,15 @@ GET /api/v1/book/{id}
 
 ### Returns
 
-Book object.
+[[Book|Gunucco Objects#book]] object.
 
 ### Note
 
 |Column|Description|
 |---|---|
 |Authentication|Optional.|
-|Server version|-|
+|Scope|read|
+|Server version|since 0.1.0|
 
 ## Getting book chapters
 
@@ -72,14 +74,15 @@ GET /api/v1/book/{id}/chapters
 
 ### Returns
 
-Array of Chapter contains not only children but grandson or younger chapters.
+Array of [[Chapter|Gunucco Objects#chapter]] objects contains not only children but grandson or younger chapters.
 
 ### Note
 
 |Column|Description|
 |---|---|
 |Authentication|Optional.|
-|Server version|-|
+|Scope|read|
+|Server version|since 0.1.0|
 
 ## Getting book chapters (root only)
 
@@ -95,14 +98,15 @@ GET /api/v1/book/{id}/chapters/root
 
 ### Returns
 
-Array of Chapter contains root chapters only.
+Array of [[Chapter|Gunucco Objects#chapter]] objects contains root chapters only.
 
 ### Note
 
 |Column|Description|
 |---|---|
 |Authentication|Optional.|
-|Server version|-|
+|Scope|read|
+|Server version|since 0.1.0|
 
 # Chapter
 
@@ -120,14 +124,15 @@ GET /api/v1/chapter/{id}
 
 ### Returns
 
-Chapter object.
+[[Chapter|Gunucco Objects#chapter]] object.
 
 ### Note
 
 |Column|Description|
 |---|---|
 |Authentication|Optional. If authenticated and you have permissions, list contains user-only or private items.|
-|Server version|-|
+|Scope|read|
+|Server version|since 0.1.0|
 
 ## Getting children chapters
 
@@ -143,14 +148,15 @@ GET /api/v1/chapter/{id}/children
 
 ### Returns
 
-Array of Chapter objects.
+Array of [[Chapter|Gunucco Objects#chapter]] objects.
 
 ### Note
 
 |Column|Description|
 |---|---|
 |Authentication|Optional. If authenticated and you have permissions, list contains user-only or private items.|
-|Server version|-|
+|Scope|read|
+|Server version|since 0.1.0|
 
 ## Getting contents on a chapter
 
@@ -166,11 +172,12 @@ GET /api/v1/chapter/{id}/contents
 
 ### Returns
 
-Array of ContentMediaPair objects.
+Array of [[ContentMediaPair|Gunucco Objects#contentmediapair]] objects.
 
 ### Note
 
 |Column|Description|
 |---|---|
 |Authentication|Optional. If authenticated and you have permissions, you can get contents in private or user-only chapters.|
-|Server version|-|
+|Scope|read|
+|Server version|since 0.1.0|
