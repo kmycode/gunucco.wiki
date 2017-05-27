@@ -42,7 +42,8 @@ Create `appsettings.json` at project root folder (same as `Gunucco.csproj`) and 
     "DefaultConnection": "Server=localhost;Uid=[Database login id];Pwd=[Database password];Database=[Database name];"
   },
   "GunuccoConfigs": {
-    "ServerPath": "http://localhost:51238"
+    "ServerPath": "http://localhost:51238",
+    "IsDebugMode": false
   },
   "Logging": {
     "IncludeScopes": false,
@@ -60,6 +61,7 @@ Gunucco launches with loading configs from `appsettings.json`.
 |Key|Description|
 |---|---|
 |`ServerPath`|Gunucco uri starts with `http://` or `https://` and don't end with `/`.|
+|`IsDebugMode`|Is Gunucco on debug mode or not. Debug mode arrows some apis and functions to develop Gunucco, unit tests or so on.|
 
 ## Build
 
