@@ -1,7 +1,7 @@
 ## Objects
 Objects are returned as json object.
 * [User](#user)
-* [AuthenticationToken](#authenticationtoken)
+* [AuthorizationToken](#authorizationtoken)
 * [Book](#book)
 * [Chapter](#chapter)
 * [Content](#content)
