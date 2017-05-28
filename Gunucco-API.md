@@ -27,7 +27,7 @@ GET /api/v1/server/version
 |Column|Description|
 |---|---|
 |Authentication|Not need.|
-|Scope|Read|
+|Scope|-|
 |Server version|since 0.1.0|
 
 # User
