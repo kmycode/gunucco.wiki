@@ -42,8 +42,18 @@ Create `appsettings.json` at project root folder (same as `Gunucco.csproj`) and 
     "DefaultConnection": "Server=localhost;Uid=[Database login id];Pwd=[Database password];Database=[Database name];"
   },
   "GunuccoConfigs": {
+    "AdministratorName": "Name",
+    "AdministratorUri": "http://example.com",
     "ServerPath": "http://localhost:51238",
-    "IsDebugMode": false
+    "IsDebugMode": false,
+    "IsEmailValidationNeed": true,
+    "SmtpServer": "smtp.com",
+    "SmtpPort": 25,
+    "SmtpSecureSocketOptions": "SslOnConnect",
+    "SmtpAccountId": "administrator@gunucco.net",
+    "SmtpPassword": "password",
+    "MailFrom": "noreply@gunucco.net",
+    "MailFromName": "Gunucco System"
   },
   "Logging": {
     "IncludeScopes": false,
@@ -60,8 +70,18 @@ Gunucco launches with loading configs from `appsettings.json`.
 
 |Key|Description|
 |---|---|
+|`AdministratorName`|Administrator full or hand name.|
+|`AdministratorUri`|Administrator's HP (not need Gunucco) URI.|
 |`ServerPath`|Gunucco uri starts with `http://` or `https://` and don't end with `/`.|
 |`IsDebugMode`|Is Gunucco on debug mode or not. Debug mode arrows some apis and functions to develop Gunucco, unit tests or so on.|
+|`IsEmailValidationNeed`|When sign up, user must validate e-mail or not. If turn off this property, you MUST take measures about spams.|
+|`SmtpServer`|Part of signup validation e-mail config.|
+|`SmtpPort`|Part of signup validation e-mail config.|
+|`SmtpSecureSocketOptions`|Part of signup validation e-mail config.|
+|`SmtpAccountId`|Part of signup validation e-mail config.|
+|`SmtpPassword`|Part of signup validation e-mail config.|
+|`MailFrom`|The address which signup validation email sent from. Users can reply to this mail address, so if you don't use this address, it should be starting with 'noreply' or similar words.|
+|`MailFromName`|The name which signup validation email sent by.|
 
 ## Build
 
@@ -71,15 +91,17 @@ Right-click project on solution explorer, and select 'Publish'. Output to direct
 ## Launch
 
 ~~~~
-cd [Your Gunucco directory]
-sudo mkdir logs
-sudo chmod +w logs
-sudo nohup /usr/local/bin/dotnet Gunucco.dll > /dev/null 2>&1 &
+sudo [-u username] nohup /usr/local/bin/dotnet Gunucco.dll > /dev/null 2>&1 &
 ~~~~
 
 ### When kill the process
 
 ~~~~
 sudo ps x
-kill -KILL [dotnet process id]
+sudo kill -KILL [dotnet process id]
 ~~~~
+
+### Checking log
+
+If HTTP 503 (Service unavailable) or some specific errors (ex: send mail error) happened, exception log often written in logs.
+Log file is written in `logs` directory. Check it to solve server problems.
