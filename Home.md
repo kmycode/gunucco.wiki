@@ -12,5 +12,6 @@
 
 ## Development
 
+* [[Authentication Guide]]
 * [[Gunucco API]]
 * [[Gunucco Objects]]
