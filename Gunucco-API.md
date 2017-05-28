@@ -1,6 +1,6 @@
 ## API List
 
-* [Application](#application)
+* [Server](#server)
 * [User](#user)
 * [Book](#book)
 * [Chapter](#chapter)
@@ -8,9 +8,98 @@
 * [Content Media](#media)
 * [BookPermission](#bookpermission)
 
-# Authentication
+# Server
 
-# Book
+## Getting server version number
+
+### Call
+
+~~~~
+GET /api/v1/server/version
+~~~~
+
+### Returns
+
+[[ApiMessage|Gunucco Objects#apimessage]] object.
+
+### Note
+
+|Column|Description|
+|---|---|
+|Authentication|Not need.|
+|Scope|Read|
+|Server version|since 0.1.0|
+
+# User
+
+## Creating new user
+
+### Call
+
+~~~~
+POST /api/v1/user/create
+~~~~
+
+### Returns
+
+[[User|Gunucco Objects#user]] object.
+
+### Note
+
+This call is **Debug mode only**.
+
+|Column|Description|
+|---|---|
+|Authentication|Not need.|
+|Scope|-|
+|Server version|since 0.1.0|
+
+## Deleting new user
+
+### Call
+
+~~~~
+DELETE /api/v1/user/delete
+~~~~
+
+### Returns
+
+[[ApiMessage|Gunucco Objects#apimessage]] object.
+
+### Note
+
+Delete current user. Cannot do other user.
+
+|Column|Description|
+|---|---|
+|Authentication|Requested.|
+|Scope|WriteUserDangerousIdentity|
+|Server version|since 0.1.0|
+
+## Logining with id and password
+
+### Call
+
+~~~~
+POST /api/v1/user/login/idandpassword
+~~~~
+
+|Parameter|Description|
+|---|---|
+|`id`|User text id|
+|`password`|User password|
+
+### Returns
+
+[[AuthorizationToken|Gunucco Objects#authorizationtoken]] object.
+
+### Note
+
+|Column|Description|
+|---|---|
+|Authentication|Not need.|
+|Scope|-|
+|Server version|since 0.1.0|
 
 ## Getting user books
 
@@ -33,8 +122,10 @@ Array of [[Book|Gunucco Objects#book]] objects.
 |Column|Description|
 |---|---|
 |Authentication|Optional.|
-|Scope|read|
+|Scope|Read|
 |Server version|since 0.1.0|
+
+# Book
 
 ## Getting a Book
 
@@ -57,7 +148,7 @@ GET /api/v1/book/{id}
 |Column|Description|
 |---|---|
 |Authentication|Optional.|
-|Scope|read|
+|Scope|Read|
 |Server version|since 0.1.0|
 
 ## Getting book chapters
@@ -81,7 +172,7 @@ Array of [[Chapter|Gunucco Objects#chapter]] objects contains not only children 
 |Column|Description|
 |---|---|
 |Authentication|Optional.|
-|Scope|read|
+|Scope|Read|
 |Server version|since 0.1.0|
 
 ## Getting book chapters (root only)
@@ -105,7 +196,7 @@ Array of [[Chapter|Gunucco Objects#chapter]] objects contains root chapters only
 |Column|Description|
 |---|---|
 |Authentication|Optional.|
-|Scope|read|
+|Scope|Read|
 |Server version|since 0.1.0|
 
 # Chapter
@@ -131,7 +222,7 @@ GET /api/v1/chapter/{id}
 |Column|Description|
 |---|---|
 |Authentication|Optional. If authenticated and you have permissions, list contains user-only or private items.|
-|Scope|read|
+|Scope|Read|
 |Server version|since 0.1.0|
 
 ## Getting children chapters
@@ -155,7 +246,7 @@ Array of [[Chapter|Gunucco Objects#chapter]] objects.
 |Column|Description|
 |---|---|
 |Authentication|Optional. If authenticated and you have permissions, list contains user-only or private items.|
-|Scope|read|
+|Scope|Read|
 |Server version|since 0.1.0|
 
 ## Getting contents on a chapter
@@ -179,5 +270,5 @@ Array of [[ContentMediaPair|Gunucco Objects#contentmediapair]] objects.
 |Column|Description|
 |---|---|
 |Authentication|Optional. If authenticated and you have permissions, you can get contents in private or user-only chapters.|
-|Scope|read|
+|Scope|Read|
 |Server version|since 0.1.0|
