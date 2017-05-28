@@ -54,7 +54,7 @@ This call is **Debug mode only**.
 |Scope|-|
 |Server version|since 0.1.0|
 
-## Deleting new user
+## Deleting current user
 
 ### Call
 
@@ -67,8 +67,6 @@ DELETE /api/v1/user/delete
 [[ApiMessage|Gunucco Objects#apimessage]] object.
 
 ### Note
-
-Delete current user. Cannot do other user.
 
 |Column|Description|
 |---|---|
