@@ -76,7 +76,7 @@ Gunucco launches with loading configs from `appsettings.json`.
 |`ServerPath`|Gunucco uri starts with `http://` or `https://` and don't end with `/`.|
 |`IsDebugMode`|Is Gunucco on debug mode or not. Debug mode arrows some apis and functions to develop Gunucco, unit tests or so on.|
 |`IsAllowOutsideMedias`|To allow post files which media source is outside (getting media file from outside servers). For security, `false` is recommended.|
-|`IsEmailValidationNeed`|When sign up, user must validate e-mail or not. If turn off this property, you MUST take measures about spams.|
+|`IsEmailValidationNeed`|When sign up, user must validate e-mail or not. If turn off this property, you MUST take measures against spams.|
 |`SmtpServer`|Part of signup validation e-mail config.|
 |`SmtpPort`|Part of signup validation e-mail config.|
 |`SmtpSecureSocketOptions`|Part of signup validation e-mail config.|
@@ -87,7 +87,7 @@ Gunucco launches with loading configs from `appsettings.json`.
 
 ## Build
 
-Build Gunucco with Visual Studio 2017 or later because it depends on C#7 syntax.  
+Build Gunucco with Visual Studio 2017 or later because it depends on C# 7 syntax.  
 Right-click project on solution explorer, and select 'Publish'. Output to directory and upload them to your server.
 
 ## Launch
