@@ -26,4 +26,6 @@ When call REST API, add a HTTP header named `Authorization` and set the followin
 Bearer {access token}
 ~~~~
 
+## About the difference between two downloading media api
+
 There are two apis downloading media. `/api/v1/download/media/{path}` api gets access token by `Authorization` header. On one hand, `/api/v1/download/media/{path}/token?token={token}` api gets access token by the uri.
