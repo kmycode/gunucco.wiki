@@ -147,7 +147,7 @@ The location where media data is saved.
 |Name|Value|Description|
 |---|---|---|
 |`Self`|101|Media file is under the Gunucco server management.|
-|`Outside`|102|Media file is in irrelevant server.|
+|`Outside`|102|Media file is in irrelevant server. Depends on the server setting, this value may not be allowed. (Default setting: not allowed)|
 
 ### MediaExtension
 
