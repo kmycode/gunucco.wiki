@@ -12,7 +12,8 @@ POST /api/v1/user/login/idandpassword
 
 Go [[Gunucco API]] to get this API detail.  
 This API returns [[AuthorizationToken|Gunucco Objects#authorizationtoken]]. You can use `token` property in the object.  
-However, this method always return `LegacyFull` [[scope|Gunucco Objects#scope]]. The client cannot specify scope.
+However, this method always return `LegacyFull` [[scope|Gunucco Objects#scope]]. The client cannot specify scope.  
+The access token expires in 1 day.
 
 ## Method 2: OAuth
 
