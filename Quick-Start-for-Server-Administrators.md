@@ -46,6 +46,7 @@ Create `appsettings.json` at project root folder (same as `Gunucco.csproj`) and 
     "AdministratorUri": "http://example.com",
     "ServerPath": "http://localhost:51238",
     "IsDebugMode": false,
+    "IsAllowOutsideMedias": false,
     "IsEmailValidationNeed": true,
     "SmtpServer": "smtp.com",
     "SmtpPort": 25,
@@ -74,6 +75,7 @@ Gunucco launches with loading configs from `appsettings.json`.
 |`AdministratorUri`|Administrator's HP (not need Gunucco) URI.|
 |`ServerPath`|Gunucco uri starts with `http://` or `https://` and don't end with `/`.|
 |`IsDebugMode`|Is Gunucco on debug mode or not. Debug mode arrows some apis and functions to develop Gunucco, unit tests or so on.|
+|`IsAllowOutsideMedias`|To allow post files which media source is outside (getting media file from outside servers). For security, `false` is recommended.|
 |`IsEmailValidationNeed`|When sign up, user must validate e-mail or not. If turn off this property, you MUST take measures about spams.|
 |`SmtpServer`|Part of signup validation e-mail config.|
 |`SmtpPort`|Part of signup validation e-mail config.|
