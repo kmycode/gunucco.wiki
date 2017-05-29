@@ -149,7 +149,7 @@ Results are sorted, but parent-child relationships are ignored and executed by o
 
 |Column|Description|
 |---|---|
-|Authentication|Optional.|
+|Authentication|Optional. If authenticated and you have permissions, list contains user-only or private items.|
 |Scope|Read|
 |Server version|since 0.1.0|
 
@@ -167,7 +167,7 @@ Returns array of [[Chapter|Gunucco Objects#chapter]] objects contains root chapt
 
 |Column|Description|
 |---|---|
-|Authentication|Optional.|
+|Authentication|Optional. If authenticated and you have permissions, list contains user-only or private items.|
 |Scope|Read|
 |Server version|since 0.1.0|
 
