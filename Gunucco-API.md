@@ -4,8 +4,7 @@
 * [User](#user)
 * [Book](#book)
 * [Chapter](#chapter)
-* [Content](#content)
-* [Content Media](#media)
+* [Content and Media](#content-and-media)
 * [BookPermission](#bookpermission)
 
 # Server
@@ -100,6 +99,24 @@ Returns array of [[Book|Gunucco Objects#book]] objects.
 
 # Book
 
+## Creating a Book
+
+~~~~
+POST /api/v1/book/create
+~~~~
+
+|Parameter|Description|
+|---|---|
+|`name`|Book name|
+
+Returns [[Book|Gunucco Objects#book]] object.
+
+|Column|Description|
+|---|---|
+|Authentication|Requested.|
+|Scope|Write|
+|Server version|since 0.1.0|
+
 ## Getting a Book
 
 ~~~~
@@ -128,7 +145,8 @@ GET /api/v1/book/{id}/chapters
 |---|---|
 |`id`|Book id|
 
-Returns array of [[Chapter|Gunucco Objects#chapter]] objects contains not only children but grandson or younger chapters.
+Returns array of [[Chapter|Gunucco Objects#chapter]] objects contains not only children but grandson or younger chapters.  
+Results are sorted, but parent-child relationships are ignored and executed by only with order numbers. To account for parent-child relationships, client has to sort the results.
 
 |Column|Description|
 |---|---|
@@ -146,7 +164,7 @@ GET /api/v1/book/{id}/chapters/root
 |---|---|
 |`id`|Book id|
 
-Returns array of [[Chapter|Gunucco Objects#chapter]] objects contains root chapters only.
+Returns array of [[Chapter|Gunucco Objects#chapter]] objects contains root chapters only. Results are sorted.
 
 |Column|Description|
 |---|---|
@@ -154,7 +172,45 @@ Returns array of [[Chapter|Gunucco Objects#chapter]] objects contains root chapt
 |Scope|Read|
 |Server version|since 0.1.0|
 
+## Deleting a Book
+
+~~~~
+DELETE /api/v1/book/delete
+~~~~
+
+|Parameter|Description|
+|---|---|
+|`id`|Book id|
+
+Returns [[ApiMessage|Gunucco Objects#apimessage]] object.
+
+|Column|Description|
+|---|---|
+|Authentication|Requested.|
+|Scope|Write|
+|Server version|since 0.1.0|
+
 # Chapter
+
+## Creating a Chapter
+
+~~~~
+POST /api/v1/chapter/create
+~~~~
+
+|Parameter|Description|
+|---|---|
+|`name`|Chapter name|
+|`book_id`|Book id|
+|`parent_chapter_id`|Parent chapter id (optional)|
+
+Returns [[Chapter|Gunucco Objects#chapter]] object.
+
+|Column|Description|
+|---|---|
+|Authentication|Requested.|
+|Scope|Write|
+|Server version|since 0.1.0|
 
 ## Getting a chapter
 
@@ -184,7 +240,7 @@ GET /api/v1/chapter/{id}/children
 |---|---|
 |`id`|Parent Chapter id|
 
-Returns array of [[Chapter|Gunucco Objects#chapter]] objects.
+Returns array of [[Chapter|Gunucco Objects#chapter]] objects. Results are sorted.
 
 |Column|Description|
 |---|---|
@@ -202,10 +258,184 @@ GET /api/v1/chapter/{id}/contents
 |---|---|
 |`id`|Chapter id|
 
-Returns array of [[ContentMediaPair|Gunucco Objects#contentmediapair]] objects.
+Returns array of [[ContentMediaPair|Gunucco Objects#contentmediapair]] objects. Results are sorted.
 
 |Column|Description|
 |---|---|
 |Authentication|Optional. If authenticated and you have permissions, you can get contents in private or user-only chapters.|
+|Scope|Read|
+|Server version|since 0.1.0|
+
+## Updating a Chapter
+
+~~~~
+PUT /api/v1/chapter/update
+~~~~
+
+|Parameter|Description|
+|---|---|
+|`chapter`|Json string of [[Chapter|Gunucco Objects#chapter]] object. It must hold current values what not changing property.|
+
+Returns [[Chapter|Gunucco Objects#chapter]] object.
+
+|Column|Description|
+|---|---|
+|Authentication|Requested.|
+|Scope|Write|
+|Server version|since 0.1.0|
+
+## Deleting a Chapter
+
+~~~~
+DELETE /api/v1/chapter/delete
+~~~~
+
+|Parameter|Description|
+|---|---|
+|`id`|Chapter id|
+
+Returns [[ApiMessage|Gunucco Objects#apimessage]] object.
+
+|Column|Description|
+|---|---|
+|Authentication|Requested.|
+|Scope|Write|
+|Server version|since 0.1.0|
+
+# Content and Media
+
+## Creating Text Content
+
+~~~~
+POST /api/v1/content/create/text
+~~~~
+
+|Parameter|Description|
+|---|---|
+|`chapter_id`|Parent Chapter id|
+|`text`|Content text|
+
+Returns [[ContentMediaPair|Gunucco Objects#contentmediapair]] object.
+
+|Column|Description|
+|---|---|
+|Authentication|Requested.|
+|Scope|Write|
+|Server version|since 0.1.0|
+
+## Creating Image Content
+
+~~~~
+POST /api/v1/content/create/image
+~~~~
+
+|Parameter|Description|
+|---|---|
+|`chapter_id`|Parent Chapter id|
+|`source`|Number of [[MediaSource|Gunucco Objects#mediasource]]|
+|`extension`|Which `png`, `jpeg`, `jpg` or `gif`|
+|`data`|Media file. If source is self, this parameter is needed|
+|`data_uri`|Media uri. If source is outside, this parameter is needed|
+
+Returns [[ContentMediaPair|Gunucco Objects#contentmediapair]] object.
+
+If uploading file, need to use `multipart/form-data`.
+
+|Column|Description|
+|---|---|
+|Authentication|Requested.|
+|Scope|Write|
+|Server version|since 0.1.0|
+
+## Getting a Content
+
+~~~~
+GET /api/v1/content/{id}
+~~~~
+
+|Parameter|Description|
+|---|---|
+|`id`|Content id|
+
+Returns [[ContentMediaPair|Gunucco Objects#contentmediapair]] object.
+
+|Column|Description|
+|---|---|
+|Authentication|Optional. If authenticated and you have permissions, you can get contents in private or user-only chapters.|
+|Scope|Read|
+|Server version|since 0.1.0|
+
+## Updating a Content
+
+~~~~
+PUT /api/v1/content/update
+~~~~
+
+|Parameter|Description|
+|---|---|
+|`content`|Json string of [[Content|Gunucco Objects#content]] object. It must hold current values what not changing property|
+
+Returns [[ApiMessage|Gunucco Objects#apimessage]] object.
+
+|Column|Description|
+|---|---|
+|Authentication|Requested.|
+|Scope|Write|
+|Server version|since 0.1.0|
+
+## Deleting a Content
+
+~~~~
+DELETE /api/v1/content/delete
+~~~~
+
+|Parameter|Description|
+|---|---|
+|`id`|Content id|
+
+Returns [[ApiMessage|Gunucco Objects#apimessage]] object.
+
+|Column|Description|
+|---|---|
+|Authentication|Requested.|
+|Scope|Write|
+|Server version|since 0.1.0|
+
+## Downloading a Media
+
+~~~~
+GET /api/v1/download/media/{path}
+~~~~
+
+|Parameter|Description|
+|---|---|
+|`path`|Media path|
+
+Returns Media corresponding to its format.
+Apis to get contents return this uri.
+
+|Column|Description|
+|---|---|
+|Authentication|Optional. If authenticated and you have permissions, you can get media in private or user-only chapters.|
+|Scope|Read|
+|Server version|since 0.1.0|
+
+## Downloading a Media
+
+~~~~
+GET /api/v1/download/media/{path}/token?token={token}
+~~~~
+
+|Parameter|Description|
+|---|---|
+|`path`|Media path|
+|`token`|Access token|
+
+Returns Media corresponding to its format.  
+Authenticated apis which getting contents return this uri.
+
+|Column|Description|
+|---|---|
+|Authentication|-|
 |Scope|Read|
 |Server version|since 0.1.0|
