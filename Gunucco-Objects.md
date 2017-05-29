@@ -7,16 +7,41 @@ Objects are returned as json object.
 * [Content](#content)
 * [Media](#media)
 * [ContentMediaPair](#contentmediapair)
+* [ApiMessage](#apimessage)
 ## Enums
 Enum values are returned as integer.
-* [TargetType](#targettype)
+* [Scope](#scope)
 * [ContentType](#contenttype)
 * [MediaType](#mediatype)
+* [MediaSource](#mediasource)
 * [MediaExtension](#mediaextension)
 * [PublishRange](#publishrange)
-* [MediaSource](#mediasource)
 
 ## Objects Overview
+
+### User
+
+An unit of chapters and contents.
+
+|Name|Type|Description|
+|---|---|---|
+|`id`|int|User id to get or update the user.|
+|`text_id`|string|User text id to login or exchange user information.|
+|`is_email_validated`|bool|Is this user validated e-mail sent while signup.|
+|`name`|string|User name to display.|
+|`description`|string|User description to display.|
+|`is_anonymous`|bool|Is this user anonymous. In most cases false is set, but rarely true is set especially web client.|
+
+### AuthorizationToken
+
+An unit of authorization data.
+
+|Name|Type|Description|
+|---|---|---|
+|`id`|int|User id. (In GunuccoSharp, this property name is `UserId`.)|
+|`text_id`|string|User text id. (In GunuccoSharp, this property name is `TextId`.)|
+|`token`|string|Access token to call apis needed authentication. (In GunuccoSharp, this property name is `AccessToken`.)|
+|`scope`|[Scope](#scope)|The scope of access token.|
 
 ### Book
 
@@ -52,3 +77,95 @@ A part of chapter. Can have Text or image.
 |`text`|string|Detail of text content. If image content, empty set.|
 |`created`|date-time|A date-time the content created.|
 |`last_modified`|date-time|A date-time the content last updated.|
+
+### Media
+
+A partner of content.
+
+|Name|Type|Description|
+|---|---|---|
+|`id`|int|Media id.|
+|`content_id`|int|The id of content which this media is related.|
+|`media_data`|string|Not used. Will be removed future.|
+|`type`|[MediaType](#mediatype)|Media type.|
+|`extension`|[MediaExtension](#mediaextension)|Media extension.|
+|`media_source`|[MediaSource](#mediasource)|Media source. (In GunuccoSharp, this property name is `Source`.)|
+|`uri`|string|Uri to download media.|
+
+### ContentMediaPair
+
+A pair of content and media.
+
+|Name|Type|Description|
+|---|---|---|
+|`content`|[Content](#content)|Content object.|
+|`media`|[Media](#media)|Media object.|
+
+### ApiMessage
+
+The result of executing api.
+
+|Name|Type|Description|
+|---|---|---|
+|`status_code`|int|HTTP status code.|
+|`message`|string|A message.|
+
+## Enums Overview
+
+### Scope
+
+The authorization scope.
+
+|Name|Value|Description|
+|---|---|---|
+|`None`|0|No scope is set. Client gets only 'loginable with this information'.|
+|`ReadUserIdentity`|1|Enable getting user id, name, description or so on only to identity user.|
+|`Read`|2|Enable getting the user's private chapters and contents.|
+|`Write`|4|Enable writing book, chapter, content or so on items.|
+|`WriteUserIdentity`|8|Enable writing user data.|
+|`WriteUserDangerousIdentity`|24|Enable deleting user or changing password. `WriteUserIdentity` scope is automatically gaven.|
+|`WebClient`|-|This scope is gaven web client only.|
+|`LegacyFull`|7|Enable `ReadUserIdentity`, `Read` and `Write` scope. This is gaven when user logins using text id and password, not oauth.|
+
+### ContentType
+
+|Name|Value|Description|
+|---|---|---|
+|`Text`|101|Text content.|
+|`Image`|102|Image content.|
+
+### MediaType
+
+|Name|Value|Description|
+|---|---|---|
+|`Image`|101|Image media.|
+
+### MediaSource
+
+The location where media data is saved.
+
+|Name|Value|Description|
+|---|---|---|
+|`Self`|101|Media file is under the Gunucco server management.|
+|`Outside`|102|Media file is in irrelevant server.|
+
+### MediaExtension
+
+The media extension. HTTP mime-type is using this value.
+
+|Name|Value|Description|
+|---|---|---|
+|`Outside`|100|If media source is outside, this value is set.|
+|`Png`|101||
+|`Jpeg`|102||
+|`Gif`|103||
+
+### PublishRange
+
+The range of publishing chapters and contents.
+
+|Name|Value|Description|
+|---|---|---|
+|`All`|101|Anonymous can read.|
+|`UserOnly`|201|Only logined user can read.|
+|`Private`|501|Only users having permission to write that item can read.|
