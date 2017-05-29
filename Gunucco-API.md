@@ -12,17 +12,11 @@
 
 ## Getting server version number
 
-### Call
-
 ~~~~
 GET /api/v1/server/version
 ~~~~
 
-### Returns
-
-[[ApiMessage|Gunucco Objects#apimessage]] object.
-
-### Note
+Returns [[ApiMessage|Gunucco Objects#apimessage]] object. Server version is returned as `message` property in that object.
 
 |Column|Description|
 |---|---|
@@ -34,19 +28,18 @@ GET /api/v1/server/version
 
 ## Creating new user
 
-### Call
-
 ~~~~
 POST /api/v1/user/create
 ~~~~
 
-### Returns
+|Parameter|Description|
+|---|---|
+|`id`|User text id|
+|`password`|User password|
 
-[[User|Gunucco Objects#user]] object.
+Returns [[User|Gunucco Objects#user]] object.
 
-### Note
-
-This call is **Debug mode only**.
+This call is enabled in **Debug mode only**.
 
 |Column|Description|
 |---|---|
@@ -56,17 +49,11 @@ This call is **Debug mode only**.
 
 ## Deleting current user
 
-### Call
-
 ~~~~
 DELETE /api/v1/user/delete
 ~~~~
 
-### Returns
-
-[[ApiMessage|Gunucco Objects#apimessage]] object.
-
-### Note
+Returns [[ApiMessage|Gunucco Objects#apimessage]] object.
 
 |Column|Description|
 |---|---|
@@ -75,8 +62,6 @@ DELETE /api/v1/user/delete
 |Server version|since 0.1.0|
 
 ## Logining with id and password
-
-### Call
 
 ~~~~
 POST /api/v1/user/login/idandpassword
@@ -87,11 +72,7 @@ POST /api/v1/user/login/idandpassword
 |`id`|User text id|
 |`password`|User password|
 
-### Returns
-
-[[AuthorizationToken|Gunucco Objects#authorizationtoken]] object.
-
-### Note
+Returns [[AuthorizationToken|Gunucco Objects#authorizationtoken]] object.
 
 |Column|Description|
 |---|---|
@@ -101,8 +82,6 @@ POST /api/v1/user/login/idandpassword
 
 ## Getting user books
 
-### Call
-
 ~~~~
 GET /api/v1/user/{id}/books
 ~~~~
@@ -111,11 +90,7 @@ GET /api/v1/user/{id}/books
 |---|---|
 |`id`|User id|
 
-### Returns
-
-Array of [[Book|Gunucco Objects#book]] objects.
-
-### Note
+Returns array of [[Book|Gunucco Objects#book]] objects.
 
 |Column|Description|
 |---|---|
@@ -127,8 +102,6 @@ Array of [[Book|Gunucco Objects#book]] objects.
 
 ## Getting a Book
 
-### Call
-
 ~~~~
 GET /api/v1/book/{id}
 ~~~~
@@ -137,11 +110,7 @@ GET /api/v1/book/{id}
 |---|---|
 |`id`|Book id|
 
-### Returns
-
-[[Book|Gunucco Objects#book]] object.
-
-### Note
+Returns [[Book|Gunucco Objects#book]] object.
 
 |Column|Description|
 |---|---|
@@ -151,8 +120,6 @@ GET /api/v1/book/{id}
 
 ## Getting book chapters
 
-### Call
-
 ~~~~
 GET /api/v1/book/{id}/chapters
 ~~~~
@@ -161,11 +128,7 @@ GET /api/v1/book/{id}/chapters
 |---|---|
 |`id`|Book id|
 
-### Returns
-
-Array of [[Chapter|Gunucco Objects#chapter]] objects contains not only children but grandson or younger chapters.
-
-### Note
+Returns array of [[Chapter|Gunucco Objects#chapter]] objects contains not only children but grandson or younger chapters.
 
 |Column|Description|
 |---|---|
@@ -175,8 +138,6 @@ Array of [[Chapter|Gunucco Objects#chapter]] objects contains not only children 
 
 ## Getting book chapters (root only)
 
-### Call
-
 ~~~~
 GET /api/v1/book/{id}/chapters/root
 ~~~~
@@ -185,11 +146,7 @@ GET /api/v1/book/{id}/chapters/root
 |---|---|
 |`id`|Book id|
 
-### Returns
-
-Array of [[Chapter|Gunucco Objects#chapter]] objects contains root chapters only.
-
-### Note
+Returns array of [[Chapter|Gunucco Objects#chapter]] objects contains root chapters only.
 
 |Column|Description|
 |---|---|
@@ -201,8 +158,6 @@ Array of [[Chapter|Gunucco Objects#chapter]] objects contains root chapters only
 
 ## Getting a chapter
 
-### Call
-
 ~~~~
 GET /api/v1/chapter/{id}
 ~~~~
@@ -211,11 +166,7 @@ GET /api/v1/chapter/{id}
 |---|---|
 |`id`|Chapter id|
 
-### Returns
-
-[[Chapter|Gunucco Objects#chapter]] object.
-
-### Note
+Returns [[Chapter|Gunucco Objects#chapter]] object.
 
 |Column|Description|
 |---|---|
@@ -225,8 +176,6 @@ GET /api/v1/chapter/{id}
 
 ## Getting children chapters
 
-### Call
-
 ~~~~
 GET /api/v1/chapter/{id}/children
 ~~~~
@@ -235,11 +184,7 @@ GET /api/v1/chapter/{id}/children
 |---|---|
 |`id`|Parent Chapter id|
 
-### Returns
-
-Array of [[Chapter|Gunucco Objects#chapter]] objects.
-
-### Note
+Returns array of [[Chapter|Gunucco Objects#chapter]] objects.
 
 |Column|Description|
 |---|---|
@@ -249,8 +194,6 @@ Array of [[Chapter|Gunucco Objects#chapter]] objects.
 
 ## Getting contents on a chapter
 
-### Call
-
 ~~~~
 GET /api/v1/chapter/{id}/contents
 ~~~~
@@ -259,11 +202,7 @@ GET /api/v1/chapter/{id}/contents
 |---|---|
 |`id`|Chapter id|
 
-### Returns
-
-Array of [[ContentMediaPair|Gunucco Objects#contentmediapair]] objects.
-
-### Note
+Returns array of [[ContentMediaPair|Gunucco Objects#contentmediapair]] objects.
 
 |Column|Description|
 |---|---|
