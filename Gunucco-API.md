@@ -5,7 +5,6 @@
 * [Book](#book)
 * [Chapter](#chapter)
 * [Content and Media](#content-and-media)
-* [BookPermission](#bookpermission)
 
 # Server
 
