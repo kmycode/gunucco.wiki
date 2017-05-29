@@ -225,7 +225,7 @@ Returns [[Chapter|Gunucco Objects#chapter]] object.
 
 |Column|Description|
 |---|---|
-|Authentication|Optional. If authenticated and you have permissions, list contains user-only or private items.|
+|Authentication|Optional. If authenticated and you have permissions, you can get user-only or private chapter.|
 |Scope|Read|
 |Server version|since 0.1.0|
 
