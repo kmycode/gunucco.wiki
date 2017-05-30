@@ -24,7 +24,7 @@ Returns [[ApiMessage|Gunucco Objects#apimessage]] object. Server version is retu
 
 # User
 
-## Creating new user
+## Creating new User
 
 ~~~~
 POST /api/v1/user/create
@@ -45,7 +45,43 @@ This call is enabled in **Debug mode only**.
 |Scope|-|
 |Server version|since 0.1.0|
 
-## Deleting current user
+## Getting a User
+
+~~~~
+GET /api/v1/user/{id}
+~~~~
+
+|Parameter|Description|
+|---|---|
+|`id`|User id|
+
+Returns [[User|Gunucco Objects#user]] object.
+
+|Column|Description|
+|---|---|
+|Authentication|Optional.|
+|Scope|Read|
+|Server version|since 0.1.0|
+
+## Getting a User with text id
+
+~~~~
+GET /api/v1/user/{id}/text
+~~~~
+
+|Parameter|Description|
+|---|---|
+|`id`|User text id|
+
+Returns [[User|Gunucco Objects#user]] object.
+
+|Column|Description|
+|---|---|
+|Authentication|Optional.|
+|Scope|Read|
+|Server version|since 0.1.0|
+
+## Deleting current User
 
 ~~~~
 DELETE /api/v1/user/delete
