@@ -155,6 +155,10 @@ Returns [[AuthorizationToken|Gunucco Objects#authorizationtoken]] object.
 GET /api/v1/user/login/oauthcode/create
 ~~~~
 
+|Parameter|Description|
+|---|---|
+|`scope`|[[Scope|Gunucco Objects#scope]] whith the oauth code supports.|
+
 Returns [[OauthCode|Gunucco Objects#oauthcode]] object.
 
 |Column|Description|
