@@ -1,6 +1,8 @@
 ## Objects
 Objects are returned as json object.
 * [User](#user)
+* [UserSessionData](#usersessiondata)
+* [OauthCode](#oauthcode)
 * [AuthorizationToken](#authorizationtoken)
 * [Book](#book)
 * [Chapter](#chapter)
@@ -31,6 +33,27 @@ An unit of chapters and contents.
 |`name`|string|User name to display.|
 |`description`|string|User description to display.|
 |`is_anonymous`|bool|Is this user anonymous. In most cases false is set, but rarely true is set especially web client.|
+
+### UserSessionData
+
+An unit of user session data.
+
+|Name|Type|Description|
+|---|---|---|
+|`id_hash`|string|Hashed session id.|
+|`expire`|date-time|The date-time the session will be expired.|
+|`scope`|[Scope](#scope)|The scope of the session.|
+
+### OauthCode
+
+An unit of oauth code data.
+
+|Name|Type|Description|
+|---|---|---|
+|`code`|string|The oauth code.|
+|`scope`|[Scope](#scope)|The scope which this code will provide after user authorizing on web client.|
+|`expire`|date-time|The date-time the code will be expired. (It's not access token which created by this code)|
+|`oauth_uri`|string|The uri user can authorize and activate the oauth code.|
 
 ### AuthorizationToken
 
@@ -133,6 +156,7 @@ The authorization scope.
 |---|---|---|
 |`Text`|101|Text content.|
 |`Image`|102|Image content.|
+|`Html`|103|Html content.|
 
 ### MediaType
 
