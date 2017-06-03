@@ -27,6 +27,7 @@ To authenticate, the client need an oauth code. The client can create oauth code
 GET /api/v1/user/login/oauthcode/create
 ~~~~
 
+The api detail: [[Getting new oauth code|Gunucco API#getting-new-oauth-code]]. The client need to specify scopes to call target APIs.  
 The call returns [[OauthCode|Gunucco objects#oauthcode]].
 
 ### Step 2: Opening browser and let user do authorization
