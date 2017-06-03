@@ -31,7 +31,7 @@ Returns [[ApiMessage|Gunucco Objects#apimessage]] object. Server version is retu
 GET /api/v1/auth/list
 ~~~~
 
-Returns [[UserSessionData|Gunucco Objects#usersessiondata]] object.
+Returns array of [[UserSessionData|Gunucco Objects#usersessiondata]] objects.
 
 |Column|Description|
 |---|---|
