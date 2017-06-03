@@ -1,6 +1,7 @@
 ## API List
 
 * [Server](#server)
+* [Authorization Management](#authorization-management)
 * [User](#user)
 * [Book](#book)
 * [Chapter](#chapter)
@@ -21,6 +22,40 @@ Returns [[ApiMessage|Gunucco Objects#apimessage]] object. Server version is retu
 |Authentication|Not need.|
 |Scope|-|
 |Server version|since 0.1.0|
+
+# Authorization Management
+
+## Getting current user session list
+
+~~~~
+GET /api/v1/auth/list
+~~~~
+
+Returns [[UserSessionData|Gunucco Objects#usersessiondata]] object.
+
+|Column|Description|
+|---|---|
+|Authentication|Requested.|
+|Scope|ReadUserIdentity|
+|Server version|since 0.2.0|
+
+## Deleting specific user session
+
+~~~~
+DELETE /api/v1/auth/delete
+~~~~
+
+|Parameter|Description|
+|---|---|
+|`id_hash`|Deleting session hash id|
+
+Returns [[ApiMessage|Gunucco Objects#apimessage]] object.
+
+|Column|Description|
+|---|---|
+|Authentication|Requested.|
+|Scope|WriteUserDangerousIdentity|
+|Server version|since 0.2.0|
 
 # User
 
@@ -113,6 +148,38 @@ Returns [[AuthorizationToken|Gunucco Objects#authorizationtoken]] object.
 |Authentication|Not need.|
 |Scope|-|
 |Server version|since 0.1.0|
+
+## Getting new oauth code
+
+~~~~
+GET /api/v1/user/login/oauthcode/create
+~~~~
+
+Returns [[OauthCode|Gunucco Objects#oauthcode]] object.
+
+|Column|Description|
+|---|---|
+|Authentication|Not need.|
+|Scope|-|
+|Server version|since 0.2.0|
+
+## Logining with oauth code
+
+~~~~
+POST /api/v1/user/login/oauthcode
+~~~~
+
+|Parameter|Description|
+|---|---|
+|`code`|Oauth code which user authorized with web client.|
+
+Returns [[AuthorizationToken|Gunucco Objects#authorizationtoken]] object.
+
+|Column|Description|
+|---|---|
+|Authentication|Not need.|
+|Scope|-|
+|Server version|since 0.2.0|
 
 ## Getting user books
 
@@ -357,6 +424,27 @@ Returns [[ContentMediaPair|Gunucco Objects#contentmediapair]] object.
 |Authentication|Requested.|
 |Scope|Write|
 |Server version|since 0.1.0|
+
+## Creating Html Content
+
+~~~~
+POST /api/v1/content/create/html
+~~~~
+
+|Parameter|Description|
+|---|---|
+|`chapter_id`|Parent Chapter id|
+|`html`|Content html|
+
+Returns [[ContentMediaPair|Gunucco Objects#contentmediapair]] object.
+
+If `IsAllowHtmlContent` property in `appsettings.json` is `false`, this operation will return an error. The property is `false` by default.
+
+|Column|Description|
+|---|---|
+|Authentication|Requested.|
+|Scope|Write|
+|Server version|since 0.2.0|
 
 ## Creating Image Content
 
