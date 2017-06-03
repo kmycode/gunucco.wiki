@@ -139,16 +139,16 @@ The result of executing api.
 
 The authorization scope.
 
-|Name|Value|Description|
-|---|---|---|
-|`None`|0|No scope is set. Client gets only 'loginable with this information'.|
-|`ReadUserIdentity`|1|Enable getting user id, name, description or so on only to identity user.|
-|`Read`|2|Enable getting the user's private chapters and contents.|
-|`Write`|4|Enable writing book, chapter, content or so on items.|
-|`WriteUserIdentity`|8|Enable writing user data.|
-|`WriteUserDangerousIdentity`|24|Enable deleting user or changing password. `WriteUserIdentity` scope is automatically gaven.|
-|`WebClient`|-|This scope is gaven web client only.|
-|`LegacyFull`|7|Enable `ReadUserIdentity`, `Read` and `Write` scope. This is gaven when user logins using text id and password, not oauth.|
+|Name|Value|Description|Available with oauth|
+|---|---|---|---|
+|`None`|0|No scope is set. Client gets only 'loginable with this information'.|yes|
+|`ReadUserIdentity`|1|Enable getting user id, name, description or so on only to identity user.|yes|
+|`Read`|2|Enable getting the user's private chapters and contents.|yes|
+|`Write`|4|Enable writing book, chapter, content or so on items.|yes|
+|`WriteUserIdentity`|8|Enable writing user data.|yes|
+|`WriteUserDangerousIdentity`|24|Enable deleting user or changing password. `WriteUserIdentity` scope is automatically gaven.|yes|
+|`WebClient`|-|This scope is gaven web client only.|no|
+|`LegacyFull`|7|Enable `ReadUserIdentity`, `Read` and `Write` scope. This is gaven when user logins using text id and password, not oauth.|yes|
 
 ### ContentType
 
