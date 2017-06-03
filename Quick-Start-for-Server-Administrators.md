@@ -7,11 +7,11 @@ The following is an example.
 * Apache (use proxypass)
 * MySQL
 * dotnet
-* SSL **(Recommend)**
+* SSL **(Recommended)**
 
 ## Change some codes
 
-### If use other than MySQL
+### [optional] If use other than MySQL
 
 Install nuget package and edit `MainContext.cs` constractor:
 
@@ -31,7 +31,18 @@ public MainContext() : base(new DbContextOptionsBuilder().Use[Your dababase serv
 
 and change connection string in `appsettings.json`.
 
-## Create appsettings.jspn
+## Create directory for media
+
+The directory for media files isn't created automatically.  
+You can make media directory anywhere, but need to give read and write permission.
+
+~~~~
+cd ~/gunucco
+mkdir media
+chmod +rw media
+~~~~
+
+## Create appsettings.json
 
 Create `appsettings.json` at project root folder (same as `Gunucco.csproj`) and save following:  
 (`ConnectionStrings` in following sample is using MySQL. Replace `Database login id` and `Database password` to yours.
@@ -45,9 +56,12 @@ Create `appsettings.json` at project root folder (same as `Gunucco.csproj`) and 
     "AdministratorName": "Name",
     "AdministratorUri": "http://example.com",
     "ServerPath": "http://localhost:51238",
+    "MediaDirPath": "./media/",
     "IsDebugMode": false,
     "IsAllowOutsideMedias": false,
+    "IsAllowHtmlContent": false,
     "IsEmailValidationNeed": true,
+    "IsAllowNewSignUp": true,
     "SmtpServer": "smtp.com",
     "SmtpPort": 25,
     "SmtpSecureSocketOptions": "SslOnConnect",
@@ -74,9 +88,12 @@ Gunucco launches with loading configs from `appsettings.json`.
 |`AdministratorName`|Administrator full or hand name.|
 |`AdministratorUri`|Administrator's HP (not need Gunucco) URI.|
 |`ServerPath`|Gunucco uri starts with `http://` or `https://` and don't end with `/`.|
+|`MediaDirPath`|The directory path uploaded media file will be saved at. Need to make directory manually. The path should end with `/`.|
 |`IsDebugMode`|Is Gunucco on debug mode or not. Debug mode arrows some apis and functions to develop Gunucco, unit tests or so on.|
 |`IsAllowOutsideMedias`|To allow post files which media source is outside (getting media file from outside servers). For security, `false` is recommended.|
+|`IsAllowHtmlContent`|To allow users creating or editing HTML content. For security, `false` is recommended. If `false`, users can only delete.|
 |`IsEmailValidationNeed`|When sign up, user must validate e-mail or not. If turn off this property, you MUST take measures against spams.|
+|`IsAllowNewSignUp`|To allow new sign up. If this property is `false`, nobody can sign up.|
 |`SmtpServer`|Part of signup validation e-mail config.|
 |`SmtpPort`|Part of signup validation e-mail config.|
 |`SmtpSecureSocketOptions`|Part of signup validation e-mail config.|
@@ -84,6 +101,20 @@ Gunucco launches with loading configs from `appsettings.json`.
 |`SmtpPassword`|Part of signup validation e-mail config.|
 |`MailFrom`|The address which signup validation email sent from. Users can reply to this mail address, so if you don't use this address, it should be starting with 'noreply' or similar words.|
 |`MailFromName`|The name which signup validation email sent by.|
+
+## Create applaunchoptions.json
+
+Create `applaunchoptions.json` at same as `appsettings.json` directory and write following:
+
+~~~~
+{
+  "ServerPort": 5000
+}
+~~~~
+
+|Key|Description|
+|---|---|
+|`ServerPort`|Server port number dotnet runs. For example this value is `5000`, Gunucco will launch as `http://localhost:5000/`. This setting is used in server setting ex:`/etc/httpd/conf/httpd.conf` to use proxy pass. You can launth two or more Gunucco on single server by changing this value.|
 
 ## Build
 
