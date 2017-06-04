@@ -46,6 +46,8 @@ The api detail: [[Logining with oauth code|Gunucco API#logining-with-oauth-code]
 The api returns [[AuthorizationToken|Gunucco Objects#authorizationtoken]]. You can use `token` property in the object.  
 The access token expires in 1 day.
 
+## Method 3: Psychokinesis
+
 # Call apis with access token
 
 When call REST API, add a HTTP header named `Authorization` and set the following value.
@@ -53,7 +55,3 @@ When call REST API, add a HTTP header named `Authorization` and set the followin
 ~~~~
 Bearer {access token}
 ~~~~
-
-## About the difference between two downloading media api
-
-There are two apis downloading media. `/api/v1/download/media/{path}` api gets access token by `Authorization` header. On one hand, `/api/v1/download/media/{path}/token?token={token}` api gets access token by the uri.
