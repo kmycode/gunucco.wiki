@@ -146,7 +146,7 @@ The authorization scope.
 |`Read`|2|Enable getting the user's private chapters and contents.|yes|
 |`Write`|4|Enable writing book, chapter, content or so on items.|yes|
 |`WriteUserIdentity`|8|Enable writing user data.|yes|
-|`WriteUserDangerousIdentity`|16|Enable deleting user or changing password.<br>**Notice:** In GunuccoSharp, this scope value is `24` which contains `WriteUserIdentity` scope.|yes|
+|`WriteUserDangerousIdentity`|16|Enable deleting user or changing password.<br>**Notice:** If you exercise the scope, you need `WriteUserIdentity` separately. In GunuccoSharp, this scope value is `24` which contains `WriteUserIdentity` scope.|yes|
 |`WebClient`|-|This scope is gaven web client only.|no|
 |`LegacyFull`|7|Enable `ReadUserIdentity`, `Read` and `Write` scope. This is gaven when user logins using text id and password, not oauth.|yes|
 
